@@ -19,11 +19,12 @@
       "id": "hades_caldera",
       "name": "Hades Caldera",
       "mode": "4v4–6v6",
-      "status": "wip",
+      "status": "review",
       "version": "1.2",
       "summary": "Team map in the spirit of the Hades maps: a bot-walled caldera with the richest metal and fields of energy crystals, entered by vehicles only through two gaps; pale mesas, tidal crater ponds and crescent rims on the flanks.",
       "download": "https://github.com/Arvedson/bar-maps/releases/download/hades-caldera-1.2/hades_caldera.sdz",
-      "downloadSize": "64.8 MB"
+      "downloadSize": "64.8 MB",
+      "submitted": "2026-12-02"
     },
     {
       "id": "ember_fork",
