@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arvedson · BAR maps</title>
+<meta name="description" content="Maps for Beyond All Reason by Arvedson. Explore each map in 3D and see which ones are accepted or in review.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arvedson · BAR maps">
+<meta property="og:description" content="Maps for Beyond All Reason. Explore each one in 3D and see which are accepted or in review.">
+<meta property="og:url" content="https://arvedson.github.io/bar-maps/">
+<meta property="og:image" content="https://arvedson.github.io/bar-maps/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2b33d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="./"><b>Arvedson</b> · BAR maps</a>
+  <nav>
+    <a href="https://www.beyondallreason.info/" target="_blank" rel="noopener">Beyond All Reason</a>
+    <a href="https://github.com/Arvedson/bar-maps/releases" target="_blank" rel="noopener">All downloads</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Maps for <span>Beyond All Reason</span></h1>
+    <p>Every map I'm building for BAR, with a 3D preview you can spin around in the browser. Each one shows where it stands: accepted into the game, in review with the BAR map team, or still in progress.</p>
+    <div class="counts" id="filters"></div>
+  </section>
+  <section class="grid" id="grid" aria-live="polite"></section>
+
+  <section class="howto">
+    <h3>How to play one of these maps</h3>
+    Download the <code>.sdz</code> file and drop it into BAR's <code>data/maps</code> folder (for example
+    <code>%LOCALAPPDATA%\Programs\Beyond-All-Reason\data\maps</code> on Windows), then pick the map in a skirmish or a custom lobby.
+    Maps that are still in review are not downloaded automatically in online games, so everyone in the lobby needs the file.
+  </section>
+  <footer>Made by Arvedson · Beyond All Reason is a free, open-source RTS · Map files and previews in <a href="https://github.com/Arvedson/bar-maps">github.com/Arvedson/bar-maps</a></footer>
+</main>
+
+<script>
+(async function () {
+  const cat = await fetch('maps.json').then(r => r.json());
+  const grid = document.getElementById('grid'), filters = document.getElementById('filters');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const data = await Promise.all(cat.maps.map(m => fetch(`maps/${m.id}/data.json`).then(r => r.json()).catch(() => null)));
+  let current = 'all';
+  try { current = localStorage.getItem('filter') || 'all'; } catch (e) {}
+
+  function chips() {
+    const counts = { all: cat.maps.length };
+    for (const m of cat.maps) counts[m.status] = (counts[m.status] || 0) + 1;
+    const keys = ['all', ...Object.keys(cat.statuses)];
+    filters.innerHTML = keys.map(k => `<button class="chip ${k === current ? 'on' : ''}" data-k="${k}">
+      ${k === 'all' ? '' : `<span class="dot ${k}"></span>`}${k === 'all' ? 'All maps' : esc(cat.statuses[k].label)}
+      <span class="n">${counts[k] || 0}</span></button>`).join('');
+    filters.querySelectorAll('button').forEach(b => b.onclick = () => {
+      current = b.dataset.k; try { localStorage.setItem('filter', current); } catch (e) {} chips(); cards();
+    });
+  }
+  function cards() {
+    const list = cat.maps.map((m, i) => [m, data[i]]).filter(([m]) => current === 'all' || m.status === current);
+    grid.innerHTML = list.length ? list.map(([m, d]) => {
+      const st = cat.statuses[m.status];
+      const size = d ? `${d.sizeX} x ${d.sizeZ}` : '';
+      const mex = d ? `${d.mexes.length} metal spots` : '';
+      return `<article class="card">
+        <a class="thumb" href="maps/${m.id}/"><img src="maps/${m.id}/card.jpg" alt="${esc(m.name)} seen from above" loading="lazy"><span class="size">${size}</span></a>
+        <div class="body">
+          <h2><a href="maps/${m.id}/">${esc(m.name)}</a></h2>
+          <div class="meta"><span class="badge ${m.status}"><span class="dot ${m.status}"></span>${esc(st.label)}</span>
+            <span class="badge">${esc(m.mode)}</span><span>${mex}</span></div>
+          <p>${esc(m.summary)}</p>
+          <div class="actions"><a class="btn primary" href="maps/${m.id}/">View in 3D</a>
+            <a class="btn" href="${esc(m.download)}">Download (${esc(m.downloadSize)})</a></div>
+        </div></article>`;
+    }).join('') : '<p style="color:var(--muted)">No maps with this status yet.</p>';
+  }
+  chips(); cards();
+})();
+</script>
+</body>
+</html>

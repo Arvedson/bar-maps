@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Fork · Arvedson BAR maps</title>
+<meta name="description" content="Red-rock canyon split by a river with three fords and a contested island; plateau bases and rich cliff mesas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ember Fork · 10x10 1v1 map for Beyond All Reason">
+<meta property="og:description" content="In review · Red-rock canyon split by a river with three fords and a contested island; plateau bases and rich cliff mesas.">
+<meta property="og:url" content="https://arvedson.github.io/bar-maps/maps/ember_fork/">
+<meta property="og:image" content="https://arvedson.github.io/bar-maps/maps/ember_fork/topdown.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2b33d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body data-map="ember_fork" data-root="../../">
+<header class="top">
+  <a class="brand" href="../../"><b>Arvedson</b> · BAR maps</a>
+  <nav><a href="../../">← All maps</a></nav>
+</header>
+<main class="wrap">
+  <section class="map-head">
+    <div>
+      <h1 id="name">Ember Fork</h1>
+      <div class="meta" id="badges"></div>
+    </div>
+  </section>
+  <div class="layout">
+    <section>
+      <nav class="tabs" id="tabs">
+        <button data-view="3d" class="on">3D</button>
+        <button data-view="topdown.jpg">Top-down</button>
+        <button data-view="heightmap.png">Heightmap</button>
+        <button data-view="passability.png">Passability</button>
+        <button data-view="signature.jpg">Signature</button>
+      </nav>
+      <div class="viewer">
+        <div id="three" class="pane on"></div>
+        <div id="img" class="pane"><img id="imgEl" alt=""></div>
+        <div id="legend" class="legend">
+          <span><i style="background:#46a046"></i>Vehicles and bots</span>
+          <span><i style="background:#5aaa96"></i>Shallow water vehicles can cross</span>
+          <span><i style="background:#dcbe3c"></i>Bots only</span>
+          <span><i style="background:#be3228"></i>Impassable</span>
+          <span><i style="background:#2846a0"></i>Deep water (ships, hover)</span>
+          <span><i style="background:#fff"></i>Metal spot · <i style="background:#000;border:1px solid #888"></i>Start</span>
+        </div>
+        <div id="tip" class="tip"></div>
+        <div id="loading" class="loading">Loading terrain…</div>
+      </div>
+      <div class="controls" id="controls">
+        <label><input type="checkbox" id="cMetal" checked> Metal &amp; geo</label>
+        <label><input type="checkbox" id="cStarts" checked> Start positions</label>
+        <label><input type="checkbox" id="cFeatures" checked> Trees &amp; rocks</label>
+        <label><input type="checkbox" id="cWater" checked> Water</label>
+        <label><input type="checkbox" id="cRotate" checked> Auto-rotate</label>
+        <label>Height ×<input type="range" id="cExag" min="1" max="3" step="0.1" value="1.6"><span id="exagVal">1.6</span></label>
+      </div>
+      <p class="hint" id="hint">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan · hover a metal spot to see its value</p>
+    </section>
+    <aside class="info" id="info"></aside>
+  </div>
+</main>
+<script type="module" src="../../viewer.js"></script>
+</body>
+</html>

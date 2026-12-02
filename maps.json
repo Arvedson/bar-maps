@@ -1,0 +1,34 @@
+{
+  "author": "Arvedson",
+  "statuses": {
+    "accepted": { "label": "Accepted", "note": "Approved by the BAR map reviewers and in the official map pool." },
+    "review": { "label": "In review", "note": "Submitted in the BAR Discord #mapping channel and waiting on reviewer feedback." },
+    "wip": { "label": "In progress", "note": "Still being built; not submitted yet." }
+  },
+  "maps": [
+    {
+      "id": "ember_fork",
+      "name": "Ember Fork",
+      "mode": "1v1",
+      "status": "review",
+      "version": "v1",
+      "submitted": "2026-12-02",
+      "summary": "Red-rock canyon split by a river with three fords and a contested island; plateau bases and rich cliff mesas.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/ember_fork.sdz",
+      "downloadSize": "44.6 MB",
+      "thread": "https://discord.com/channels/549281623154229250/1577739051187052715"
+    },
+    {
+      "id": "basalt_isle",
+      "name": "Basalt Isle",
+      "mode": "1v1",
+      "status": "review",
+      "version": "v1",
+      "submitted": "2026-12-02",
+      "summary": "Volcanic island cut by a granite ridge, a 5.0 metal causeway in the middle, bot-only basalt columns and sea metal for navies.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/basalt_isle.sdz",
+      "downloadSize": "43.8 MB",
+      "thread": "https://discord.com/channels/549281623154229250/1577739525055320227"
+    }
+  ]
+}
