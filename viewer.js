@@ -32,7 +32,7 @@ $('info').innerHTML = `
     ${stat('Size', `${data.sizeX} x ${data.sizeZ}`)}${stat('Players', data.players)}
     ${stat('Wind', `${data.wind[0]}–${data.wind[1]}`)}${stat('Tidal', data.tidal)}
     ${stat('Metal spots', data.mexes.length)}${stat('Richest spot', richest.toFixed(1))}
-    ${stat('Geo vents', data.features.geos.length)}${stat('Total metal', metalTotal.toFixed(1))}
+    ${stat('Geo vents', data.features.geos.length)}${stat('Total metal', metalTotal.toFixed(1))}${(data.features.crystals || []).length ? stat('Energy crystals', (data.features.crystals || []).length) : ''}
   </dl>
   <div class="actions">
     <a class="btn primary" href="${esc(entry.download)}">Download .sdz (${esc(entry.downloadSize)})</a>
@@ -182,7 +182,7 @@ const geoMeshes = data.features.geos.map(() => {
   g.rotation.x = Math.PI / 2; markers.add(g); return g;
 });
 
-const TEAM = ['#3d8bff', '#ff4d4d', '#3ecf8e', '#f2c14b', '#b06bff', '#ff8ad0', '#4ee0e0', '#ffffff'];
+const TEAM = ['#3d8bff', '#ff4d4d', '#3ecf8e', '#f2c14b', '#b06bff', '#ff8ad0', '#2bb5b5', '#ff8c2e', '#6f86ff', '#5fae2e', '#d9456b', '#8a6f4d'];
 const startPins = data.starts.map((s, i) => {
   const col = new THREE.Color(TEAM[i % TEAM.length]);
   const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 18, 12),
@@ -204,7 +204,12 @@ treeMesh.castShadow = rockMesh.castShadow = true;
 const rnd = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 trees.forEach((t, i) => treeMesh.setColorAt(i, new THREE.Color().setHSL(0.22 + 0.06 * rnd(i, 1), 0.38, 0.2 + 0.08 * rnd(i, 2))));
 rocks.forEach((t, i) => rockMesh.setColorAt(i, new THREE.Color().setHSL(0.07, 0.12, 0.38 + 0.14 * rnd(i, 3))));
-featureGroup.add(treeMesh, rockMesh);
+// energy crystals: glowing green shards
+const crystals = data.features.crystals || [];
+const crystalMesh = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.6, 0),
+  new THREE.MeshStandardMaterial({ color: 0x7dffb4, emissive: 0x2fd07a, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.1, flatShading: true }), Math.max(1, crystals.length));
+crystalMesh.count = crystals.length; crystalMesh.castShadow = true;
+featureGroup.add(treeMesh, rockMesh, crystalMesh);
 
 function placeAll() {
   for (let i = 0; i < heights.length; i++) pos[i * 3 + 1] = yOf(heights[i]);
@@ -251,6 +256,13 @@ function placeAll() {
     tmp.rotation.set(rnd(i, 6) * 3, t[3], rnd(i, 7) * 3); tmp.scale.set(sc, sc * 0.65, sc); tmp.updateMatrix();
     rockMesh.setMatrixAt(i, tmp.matrix);
   });
+  crystals.forEach((c, i) => {
+    const sc = [0, 0.8, 1.1, 1.6][c[4]] || 1;
+    tmp.position.set(toX(c[0]), yOf(c[2]) + 0.9 * sc, toZ(c[1]));
+    tmp.rotation.set(0.25 * (rnd(i, 8) - 0.5), c[3], 0.25 * (rnd(i, 9) - 0.5)); tmp.scale.set(sc * 0.7, sc * 1.8, sc * 0.7); tmp.updateMatrix();
+    crystalMesh.setMatrixAt(i, tmp.matrix);
+  });
+  crystalMesh.instanceMatrix.needsUpdate = true; crystalMesh.computeBoundingSphere();
   treeMesh.instanceMatrix.needsUpdate = rockMesh.instanceMatrix.needsUpdate = true;
   treeMesh.computeBoundingSphere(); rockMesh.computeBoundingSphere();
 }
@@ -258,7 +270,11 @@ placeAll();
 
 // ---------------------------------------------------------------- controls
 $('cMetal').onchange = (e) => { markers.visible = e.target.checked; };
-$('cStarts').onchange = (e) => { startGroup.visible = e.target.checked; startPins.forEach((p) => { p.label.element.style.display = e.target.checked ? '' : 'none'; }); };
+// CSS2DRenderer only looks at each label's own visible flag (not its parent's) and rewrites
+// style.display every frame, so the labels are hidden through label.visible
+const showStarts = (on) => { startGroup.visible = on; startPins.forEach((p) => { p.label.visible = on; }); };
+$('cStarts').onchange = (e) => showStarts(e.target.checked);
+showStarts($('cStarts').checked);
 $('cFeatures').onchange = (e) => { featureGroup.visible = e.target.checked; };
 $('cWater').onchange = (e) => { water.visible = e.target.checked; };
 $('cRotate').onchange = (e) => { controls.autoRotate = e.target.checked; };

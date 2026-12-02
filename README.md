@@ -5,6 +5,7 @@ Maps for [Beyond All Reason](https://www.beyondallreason.info/) by Arvedson, wit
 
 | Map | Size | Status | Download |
 |---|---|---|---|
+| Hades Caldera | 18x18, 4v4–6v6 | In progress | [hades_caldera.sdz](https://github.com/Arvedson/bar-maps/releases/download/hades-caldera-1.2/hades_caldera.sdz) |
 | Ember Fork | 10x10, 1v1 | In review | [ember_fork.sdz](https://github.com/Arvedson/bar-maps/releases/download/v1/ember_fork.sdz) |
 | Basalt Isle | 12x12, 1v1 | In review | [basalt_isle.sdz](https://github.com/Arvedson/bar-maps/releases/download/v1/basalt_isle.sdz) |
 

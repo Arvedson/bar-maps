@@ -1,11 +1,30 @@
 {
   "author": "Arvedson",
   "statuses": {
-    "accepted": { "label": "Accepted", "note": "Approved by the BAR map reviewers and in the official map pool." },
-    "review": { "label": "In review", "note": "Submitted in the BAR Discord #mapping channel and waiting on reviewer feedback." },
-    "wip": { "label": "In progress", "note": "Still being built; not submitted yet." }
+    "accepted": {
+      "label": "Accepted",
+      "note": "Approved by the BAR map reviewers and in the official map pool."
+    },
+    "review": {
+      "label": "In review",
+      "note": "Submitted in the BAR Discord #mapping channel and waiting on reviewer feedback."
+    },
+    "wip": {
+      "label": "In progress",
+      "note": "Still being built; not submitted yet."
+    }
   },
   "maps": [
+    {
+      "id": "hades_caldera",
+      "name": "Hades Caldera",
+      "mode": "4v4–6v6",
+      "status": "wip",
+      "version": "1.2",
+      "summary": "Team map in the spirit of the Hades maps: a bot-walled caldera with the richest metal and fields of energy crystals, entered by vehicles only through two gaps; pale mesas, tidal crater ponds and crescent rims on the flanks.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/hades-caldera-1.2/hades_caldera.sdz",
+      "downloadSize": "64.8 MB"
+    },
     {
       "id": "ember_fork",
       "name": "Ember Fork",

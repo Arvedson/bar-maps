@@ -83,12 +83,13 @@ let f = ptr.feature;
 const nTypes = I(f), nFeat = I(f + 4); f += 8;
 const typeNames = [];
 for (let i = 0; i < nTypes; i++) { const e = smf.indexOf(0, f); typeNames.push(smf.slice(f, e).toString('latin1')); f = e + 1; }
-const features = { trees: [], rocks: [], geos: [] };
+const features = { trees: [], rocks: [], geos: [], crystals: [] };
 for (let i = 0; i < nFeat; i++) {
   const name = typeNames[smf.readInt32LE(f)];
   const x = smf.readFloatLE(f + 4), z = smf.readFloatLE(f + 12), rot = smf.readFloatLE(f + 16);
   const item = [Math.round(x), Math.round(z), +hBil(x, z).toFixed(1), +((rot / 32768) * Math.PI).toFixed(3)];
   if (/geo/i.test(name)) features.geos.push(item);
+  else if (/crystal/i.test(name)) features.crystals.push(item.concat([+(name.match(/(\d)$/) || [0, 1])[1]]));
   else if (/tree/i.test(name)) features.trees.push(item);
   else features.rocks.push(item);
   f += 24;
@@ -170,4 +171,4 @@ const data = {
 };
 fs.writeFileSync(path.join(outDir, 'data.json'), JSON.stringify(data));
 console.log(`${data.name}: ${mapx / 64}x${mapy / 64}, grid ${gw}x${gh} (${lo.toFixed(0)}..${hi.toFixed(0)}), texture ${TEX_OUT}x${TEX_OUT_H} from ${texW}x${texH}, ` +
-  `${mexes.length} mexes, ${features.geos.length} geos, ${features.trees.length} trees, ${features.rocks.length} rocks, ${starts.length} starts`);
+  `${mexes.length} mexes, ${features.geos.length} geos, ${features.trees.length} trees, ${features.rocks.length} rocks, ${features.crystals.length} crystals, ${starts.length} starts`);
