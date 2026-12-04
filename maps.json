@@ -16,6 +16,17 @@
   },
   "maps": [
     {
+      "id": "violet_massif",
+      "name": "Violet Massif",
+      "mode": "4v4",
+      "status": "review",
+      "version": "1.0",
+      "summary": "Team map after Beherith’s Cape Violet: a violet massif between two fingers of land, four valleys climbing to a geo on its summit; shallow fords give each home a second way in, and shallow straits let ships cross from sea to sea while tanks wade on.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/violet-massif-1.0/violet_massif.sdz",
+      "downloadSize": "71.3 MB",
+      "submitted": "2026-12-04"
+    },
+    {
       "id": "hades_caldera",
       "name": "Hades Caldera",
       "mode": "4v4–6v6",
