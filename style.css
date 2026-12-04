@@ -103,6 +103,24 @@ footer { color: #646d80; font-size: 13px; padding: 0 0 40px; }
 .controls input[type=checkbox] { accent-color: var(--accent); }
 .controls input[type=range] { accent-color: var(--accent); width: 110px; }
 .hint { color: #6d768a; font-size: 13px; margin: 8px 0 0; }
+/* the viewer's full screen button and the note on its textures */
+.fs-btn { position: absolute; top: 10px; right: 10px; z-index: 4; width: 36px; height: 36px; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(8,10,15,.6); color: #e8ecf4; cursor: pointer; }
+.fs-btn:hover, .fs-btn:focus-visible { background: rgba(8,10,15,.85); border-color: var(--accent); outline: none; }
+.fs-btn .exit, .is-fs .fs-btn .enter { display: none; }
+.is-fs .fs-btn .exit { display: block; }
+.texnote { position: absolute; right: 12px; bottom: 12px; z-index: 3; padding: 5px 10px; border-radius: 8px; background: rgba(8,10,15,.68);
+  color: #cfd6e4; font-size: 12.5px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.texnote.on { opacity: 1; }
+/* full screen: the viewer fills the screen, its tabs above and its controls below */
+.stage.is-fs { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; gap: 8px; margin: 0;
+  padding: 10px 12px; width: 100%; height: 100%; box-sizing: border-box; background: #07090d; }
+.stage.is-fs .tabs { margin-bottom: 0; }
+.stage.is-fs .viewer { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; }
+.stage.is-fs .controls { margin-top: 0; }
+.stage.is-fs .hint { display: none; }
+.stage::backdrop { background: #07090d; }
+html.fs-lock, html.fs-lock body { overflow: hidden; }
 
 .info { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; align-self: start;
   display: flex; flex-direction: column; gap: 14px; }
@@ -127,3 +145,18 @@ footer { color: #646d80; font-size: 13px; padding: 0 0 40px; }
   .wrap { padding: 0 16px; }
   .grid { grid-template-columns: 1fr; }
 }
+
+/* map versions: the buttons at the top of a map page, the note on an earlier version, what changed */
+.versions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.versions:empty { display: none; }
+.versions .vlabel { color: var(--muted); font-size: 13px; margin-right: 2px; }
+.vbtn { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  font-weight: 600; font-size: 13.5px; }
+.vbtn:hover { text-decoration: none; border-color: #48506a; }
+.vbtn.on { background: var(--accent); border-color: var(--accent); color: #1a1405; }
+.vbtn small { font-size: 11.5px; font-weight: 600; opacity: .75; margin-left: 3px; }
+.version-note { border: 1px solid #5c4a1f; background: #241d0f; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+.changes { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 13.5px; }
+.changes summary { cursor: pointer; font-weight: 600; }
+.changes ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.changes .small { margin-top: 8px; }

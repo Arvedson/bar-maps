@@ -34,9 +34,10 @@
       <h1 id="name">Ember Fork</h1>
       <div class="meta" id="badges"></div>
     </div>
+    <nav class="versions" id="versions" aria-label="Map versions"></nav>
   </section>
   <div class="layout">
-    <section>
+    <section class="stage" id="stage">
       <nav class="tabs" id="tabs">
         <button data-view="3d" class="on">3D</button>
         <button data-view="topdown.jpg">Top-down</button>
@@ -57,16 +58,21 @@
         </div>
         <div id="tip" class="tip"></div>
         <div id="loading" class="loading">Loading terrain…</div>
+        <div id="texnote" class="texnote" aria-live="polite"></div>
+        <button id="fsBtn" class="fs-btn" type="button" title="Full screen (F)" aria-label="Full screen (F)" aria-pressed="false">
+          <svg class="enter" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="exit" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
       <div class="controls" id="controls">
-        <label><input type="checkbox" id="cMetal" checked> Metal &amp; geo</label>
+        <label><input type="checkbox" id="cMetal"> Metal &amp; geo</label>
         <label><input type="checkbox" id="cStarts"> Start positions</label>
         <label><input type="checkbox" id="cFeatures" checked> Trees &amp; rocks</label>
         <label><input type="checkbox" id="cWater" checked> Water</label>
         <label><input type="checkbox" id="cRotate" checked> Auto-rotate</label>
-        <label>Height ×<input type="range" id="cExag" min="1" max="3" step="0.1" value="1.6"><span id="exagVal">1.6</span></label>
+        <label>Height ×<input type="range" id="cExag" min="1" max="3" step="0.1" value="1"><span id="exagVal">1.0</span></label>
       </div>
-      <p class="hint" id="hint">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan · hover a metal spot to see its value</p>
+      <p class="hint" id="hint">Drag to rotate · scroll or pinch to zoom · right-drag or two fingers to pan · hover a metal spot to see its value · F: full screen</p>
     </section>
     <aside class="info" id="info"></aside>
   </div>

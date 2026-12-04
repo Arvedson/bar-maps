@@ -1,0 +1,47 @@
+{
+  "about": "The sets of game files in this folder, who made them and under what licence, from Beyond All Reason's REUSE.toml and .github/file-license-assignments.json (checked 2026-12-04, game test-32159-bd98fc0). tools/stage.js publishes only the sets marked publish: true; a file in no set is not published. Prefixes are paths inside models/.",
+  "sets": [
+    {
+      "what": "3D trees",
+      "prefixes": ["fir_tree_", "tex/tree_fir_tall_5_"],
+      "author": "Wildfire Games (0 A.D.)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "BAR objects3d/fir_tree_*.s3o and unittextures/tree_fir_tall_5_*.dds; REUSE.toml: SPDX-FileCopyrightText 0 AD, CC-BY-SA-3.0",
+      "publish": true
+    },
+    {
+      "what": "BRDF lookup table",
+      "prefixes": ["brdf.png"],
+      "author": "Beyond All Reason",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "BAR modelmaterials_gl4/brdf_0.png; REUSE.toml: CC0-1.0",
+      "publish": true
+    },
+    {
+      "what": "rocks30 rocks",
+      "prefixes": ["rocks30/", "tex/rocks30_"],
+      "author": "Beherith (Beyond All Reason)",
+      "license": "none to share: the models are not in BAR's public repository (LICENSE.md: purchased and stock material ships only inside the game)",
+      "source": "BAR features/rocks30.lua; the models come from the game package only",
+      "publish": false
+    },
+    {
+      "what": "pilha crystals",
+      "prefixes": ["pilha_crystal_", "tex/pilha_crystal_"],
+      "author": "Beyond All Reason",
+      "license": "none recorded: not in BAR's file-license-assignments.json",
+      "source": "BAR objects3d/pilha_crystal_*.s3o",
+      "publish": false
+    },
+    {
+      "what": "geo vent crack",
+      "prefixes": ["tex/editor_geovent_crack"],
+      "author": "PtaQ",
+      "license": "BAR Project License (LicenseRef-BAR-CLA-1.0): use within Beyond All Reason only",
+      "source": "BAR unittextures/editor_geovent_crack.dds",
+      "publish": false
+    }
+  ]
+}

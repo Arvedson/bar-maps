@@ -71,15 +71,17 @@
       const st = cat.statuses[m.status];
       const size = d ? `${d.sizeX} x ${d.sizeZ}` : '';
       const mex = d ? `${d.mexes.length} metal spots` : '';
+      // the download: this version, or the newest earlier one while this one is not released yet
+      const dl = m.download ? m : (m.versions || []).find(v => v.download);
       return `<article class="card">
         <a class="thumb" href="maps/${m.id}/"><img src="maps/${m.id}/card.jpg" alt="${esc(m.name)} seen from above" loading="lazy"><span class="size">${size}</span></a>
         <div class="body">
           <h2><a href="maps/${m.id}/">${esc(m.name)}</a></h2>
           <div class="meta"><span class="badge ${m.status}"><span class="dot ${m.status}"></span>${esc(st.label)}</span>
-            <span class="badge">${esc(m.mode)}</span><span>${mex}</span></div>
+            <span class="badge">${esc(m.mode)}</span><span class="badge">${esc(m.version)}</span><span>${mex}</span></div>
           <p>${esc(m.summary)}</p>
           <div class="actions"><a class="btn primary" href="maps/${m.id}/">View in 3D</a>
-            <a class="btn" href="${esc(m.download)}">Download (${esc(m.downloadSize)})</a></div>
+            ${dl ? `<a class="btn" href="${esc(dl.download)}">Download${dl === m ? '' : ` ${esc(dl.version)}`} (${esc(dl.downloadSize)})</a>` : ''}</div>
         </div></article>`;
     }).join('') : '<p style="color:var(--muted)">No maps with this status yet.</p>';
   }

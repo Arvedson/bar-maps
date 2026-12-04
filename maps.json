@@ -32,24 +32,54 @@
       "name": "Ember Fork",
       "mode": "1v1",
       "status": "review",
-      "version": "v1",
+      "version": "2.0",
       "submitted": "2026-12-02",
       "summary": "Red-rock canyon split by a river with three fords and a contested island; plateau bases and rich cliff mesas.",
-      "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/ember_fork.sdz",
-      "downloadSize": "44.6 MB",
-      "thread": "https://discord.com/channels/549281623154229250/1577739051187052715"
+      "thread": "https://discord.com/channels/549281623154229250/1577739051187052715",
+      "changes": [
+        "Rain erosion carved in mirrored pairs (both sides stay identical), plus fine relief",
+        "Repainted ground: rock, sand, scree and riverbed follow the terrain, with detail normal maps per surface",
+        "Specular highlights and detail normals the right way round (in v1 the game showed them mirrored north-south)",
+        "Iron-ore outcrops at every metal spot",
+        "New sky, water and fog",
+        "Same gameplay: metal spots, paths and symmetry unchanged"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "dir": "v1",
+          "date": "2026-12-02",
+          "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/ember_fork.sdz",
+          "downloadSize": "44.6 MB"
+        }
+      ]
     },
     {
       "id": "basalt_isle",
       "name": "Basalt Isle",
       "mode": "1v1",
       "status": "review",
-      "version": "v1",
+      "version": "2.0",
       "submitted": "2026-12-02",
       "summary": "Volcanic island cut by a granite ridge, a 5.0 metal causeway in the middle, bot-only basalt columns and sea metal for navies.",
-      "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/basalt_isle.sdz",
-      "downloadSize": "43.8 MB",
-      "thread": "https://discord.com/channels/549281623154229250/1577739525055320227"
+      "thread": "https://discord.com/channels/549281623154229250/1577739525055320227",
+      "changes": [
+        "Weathered terrain with fine relief; repainted rock, moss, grass and sand, with detail normal maps per surface",
+        "A natural lagoon shore in the centre: coves and points, beaches with a berm and marram grass, scree and wet rock under the ridge (v1 had a perfect circle)",
+        "An endless ocean out to the horizon, with a sky to match",
+        "Specular highlights and detail normals the right way round (in v1 the game showed them mirrored north-south)",
+        "Iron-ore outcrops at every metal spot",
+        "Same gameplay: metal spots, paths and symmetry unchanged"
+      ],
+      "versions": [
+        {
+          "version": "v1",
+          "dir": "v1",
+          "date": "2026-12-02",
+          "download": "https://github.com/Arvedson/bar-maps/releases/download/v1/basalt_isle.sdz",
+          "downloadSize": "43.8 MB"
+        }
+      ]
     }
   ]
 }
