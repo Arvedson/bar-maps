@@ -140,7 +140,45 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 0.5;
 // once someone takes the camera, its pivot rides on the ground (or the sea), as in the game
 let followGround = false;
-controls.addEventListener('start', () => { controls.autoRotate = false; $('cRotate').checked = false; followGround = true; });
+const takeCamera = () => { controls.autoRotate = false; $('cRotate').checked = false; followGround = true; };
+controls.addEventListener('start', takeCamera);
+
+// The wheel and the middle-button drag zoom here, not in OrbitControls: three r160 divides their step
+// by (devicePixelRatio | 0), which is 0 when the page is zoomed out below 100%, so a single notch threw
+// the camera all the way in or out. One notch (100 px of wheel, or of drag) keeps 88% of the distance
+// to the pivot. Wheels that count lines or pages are turned into pixels, a trackpad's pinch (a wheel
+// with ctrl) counts ten times, and no single event moves more than three notches. Pinching a touch
+// screen stays with OrbitControls, which does it right.
+const NOTCH = 0.88;
+const _zoomOff = new THREE.Vector3();
+function zoomBy(notches) { // more than 0 comes closer
+  takeCamera();
+  _zoomOff.copy(camera.position).sub(controls.target);
+  const d = THREE.MathUtils.clamp(_zoomOff.length() * NOTCH ** notches, controls.minDistance, controls.maxDistance);
+  camera.position.copy(controls.target).add(_zoomOff.setLength(d));
+}
+container.addEventListener('wheel', (e) => {
+  if (!controls.enabled) return;
+  e.preventDefault(); e.stopPropagation(); // OrbitControls listens on the canvas inside
+  const mode = e.deltaMode; // read first, so Firefox keeps counting in lines
+  const px = e.deltaY * (mode === 1 ? 33 : mode === 2 ? 800 : 1) * (e.ctrlKey ? 10 : 1);
+  zoomBy(THREE.MathUtils.clamp(-px / 100, -3, 3));
+}, { capture: true, passive: false });
+let dragY = null;
+container.addEventListener('pointerdown', (e) => {
+  if (e.button !== 1 || !controls.enabled) return;
+  e.preventDefault(); e.stopPropagation(); // no autoscroll, and OrbitControls stays out of it
+  dragY = e.clientY;
+  container.setPointerCapture(e.pointerId);
+}, { capture: true });
+container.addEventListener('pointermove', (e) => {
+  if (dragY === null) return;
+  zoomBy((dragY - e.clientY) / 100); // dragging up comes closer
+  dragY = e.clientY;
+});
+const dragEnd = () => { dragY = null; };
+container.addEventListener('pointerup', dragEnd);
+container.addEventListener('pointercancel', dragEnd);
 
 // the sun only casts the shadows: the shaders below light everything themselves
 const sun = new THREE.DirectionalLight(0xffffff, 1);
