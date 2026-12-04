@@ -35,6 +35,8 @@
       "version": "2.0",
       "submitted": "2026-12-02",
       "summary": "Red-rock canyon split by a river with three fords and a contested island; plateau bases and rich cliff mesas.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/v2.0/ember_fork.sdz",
+      "downloadSize": "51.4 MB",
       "thread": "https://discord.com/channels/549281623154229250/1577739051187052715",
       "changes": [
         "Rain erosion carved in mirrored pairs (both sides stay identical), plus fine relief",
@@ -62,6 +64,8 @@
       "version": "2.0",
       "submitted": "2026-12-02",
       "summary": "Volcanic island cut by a granite ridge, a 5.0 metal causeway in the middle, bot-only basalt columns and sea metal for navies.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/v2.0/basalt_isle.sdz",
+      "downloadSize": "62.0 MB",
       "thread": "https://discord.com/channels/549281623154229250/1577739525055320227",
       "changes": [
         "Weathered terrain with fine relief; repainted rock, moss, grass and sand, with detail normal maps per surface",
