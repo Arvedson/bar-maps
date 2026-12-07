@@ -73,19 +73,16 @@
       "name": "Basalt Isle",
       "mode": "1v1",
       "status": "review",
-      "version": "2.0",
+      "version": "2.1",
       "submitted": "2026-12-02",
-      "summary": "Volcanic island cut by a granite ridge, a 5.0 metal causeway in the middle, bot-only basalt columns and sea metal for navies.",
-      "download": "https://github.com/Arvedson/bar-maps/releases/download/v2.0/basalt_isle.sdz",
-      "downloadSize": "62.0 MB",
+      "summary": "Volcanic island cut by a granite ridge, a 5.0 metal causeway in the middle, bot-only basalt columns, beached islets and sea metal for navies and hovers.",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/basalt-isle-2.1/basalt_isle.sdz",
+      "downloadSize": "62.2 MB",
       "thread": "https://discord.com/channels/549281623154229250/1577739525055320227",
       "changes": [
-        "Weathered terrain with fine relief; repainted rock, moss, grass and sand, with detail normal maps per surface",
-        "A natural lagoon shore in the centre: coves and points, beaches with a berm and marram grass, scree and wet rock under the ridge (v1 had a perfect circle)",
-        "An endless ocean out to the horizon, with a sky to match",
-        "Specular highlights and detail normals the right way round (in v1 the game showed them mirrored north-south)",
-        "Iron-ore outcrops at every metal spot",
-        "Same gameplay: metal spots, paths and symmetry unchanged"
+        "Beaches all round the two islets off the ridge ends, so hovers come ashore and build the islets’ metal (in 2.0 cliffs of 35–50° ringed them, too steep for hovers)",
+        "The islets’ metal spots stay where they were; everything else is as in 2.0",
+        "Kept from 2.0: weathered terrain and repainted ground with detail normal maps, a natural lagoon shore in the centre, an endless ocean and sky, iron-ore outcrops at every metal spot"
       ],
       "versions": [
         {
