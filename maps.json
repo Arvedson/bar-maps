@@ -20,12 +20,32 @@
       "name": "Violet Massif",
       "mode": "4v4",
       "status": "review",
-      "version": "1.0",
+      "version": "1.1",
       "summary": "Team map after Beherith’s Cape Violet: a violet massif between two fingers of land, four valleys climbing to a geo on its summit; shallow fords give each home a second way in, and shallow straits let ships cross from sea to sea while tanks wade on.",
-      "download": "https://github.com/Arvedson/bar-maps/releases/download/violet-massif-1.0/violet_massif.sd7",
-      "downloadSize": "68.2 MB",
+      "download": "https://github.com/Arvedson/bar-maps/releases/download/violet-massif-1.1/violet_massif_1_1.sd7",
+      "downloadSize": "61.0 MB",
       "submitted": "2026-12-04",
-      "thread": "https://discord.com/channels/549281623154229250/1578528480780492922"
+      "thread": "https://discord.com/channels/549281623154229250/1578528480780492922",
+      "changes": [
+        "A muted palette: no saturated blotches, white spots or glowing teal ring round the land; clear water, turquoise over the shallows and blue in the deep",
+        "Grass in continuous fields instead of clumps; no freckles or loose stones, and detail textures with only fine grain, so their repeat doesn’t show",
+        "Plain heath on the ramps and flats: no bands at the cliff edges and no runoff line down the valleys",
+        "Smoother big mountains: the fluting and ridged noise are out of the heightmap, and the fine rain no longer combs their faces. Bots can climb a little more of them (bot-only ground 4% → 6% of the map)",
+        "Real beaches round the fingers: dry sand, wet sand and sand under the shallows",
+        "The summit is a place to siege from, not an economy: its 4 metal spots (2.4 each) moved down the four ramps to their feet, as 2.0 spots like the rest",
+        "No signature in the ground; the credit is in the map’s info",
+        "Packed as .sd7 and named “Violet Massif 1.1”, so it installs beside 1.0",
+        "Same starts, fords and straits"
+      ],
+      "versions": [
+        {
+          "version": "1.0",
+          "dir": "v1.0",
+          "date": "2026-12-04",
+          "download": "https://github.com/Arvedson/bar-maps/releases/download/violet-massif-1.0/violet_massif.sd7",
+          "downloadSize": "68.2 MB"
+        }
+      ]
     },
     {
       "id": "hades_caldera",

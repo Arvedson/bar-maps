@@ -81,6 +81,10 @@ $('tabs').addEventListener('click', (e) => {
   $('tip').style.display = 'none';
   if (!is3d) { $('imgEl').src = BASE + view; $('imgEl').alt = `${data.name}: ${b.textContent}`; }
 });
+// a version with no signature in the ground has no signature.jpg (Violet Massif took it out in 1.1):
+// its page gets no Signature tab
+const sigTab = $('tabs').querySelector('[data-view="signature.jpg"]');
+if (sigTab) fetch(BASE + 'signature.jpg', { method: 'HEAD' }).then((r) => { if (!r.ok) sigTab.remove(); }, () => sigTab.remove());
 
 // ---------------------------------------------------------------- the map's values
 const U = 1 / 16;
