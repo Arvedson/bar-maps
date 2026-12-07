@@ -12,7 +12,9 @@
 // How a feature name becomes a model follows the game's feature definitions (features/*.lua):
 //   treetype0..15            enginetrees_override.lua: the four 0 A.D. firs in turn, upright, the
 //                            tree material (alpha cutout, fixed roughness, per-tree tint)
-//   rocks30_<biome>_<nn>     rocks30.lua: Beherith's rocks, tilted to the ground, PBR from tex2
+//   rocks30_<biome>_<nn>     rocks30.lua: Beherith's rocks, tilted to the ground, PBR from tex2;
+//                            also <map>_rocks30_<biome>_<nn>, a map's own copy of one (Basalt Isle
+//                            2.2 ships them with less metal), drawn as the rock it copies
 //   pilha_crystal_<colour><n> pilha_crystal.lua: crystals, tilted to the ground, PBR from tex2
 //   editor_geocrack          geovent.lua: no model, a ground decal (the crack) 64 elmos across
 //   anything else            objects3d/<name>.s3o if the map or the game has it, else nothing
@@ -103,7 +105,7 @@ function resolve(name, has) {
   if ((m = n.match(/^treetype(\d+)$/))) {
     return { model: FIRS[+m[1] % FIRS.length], normal: 'tree_fir_tall_5_normal.dds', material: 'tree', upright: true };
   }
-  if ((m = n.match(/^rocks30_([a-z]+)_(\d\d)$/))) {
+  if ((m = n.match(/^(?:\w+?_)?rocks30_([a-z]+)_(\d\d)$/))) {
     // the "map" biome draws the def rocks unless the map ships its own rocks30_map textures
     const biome = m[1] === 'map' && !has('unittextures/rocks30_map_color.dds') ? 'def' : m[1];
     return { model: `rocks30/rocks30_${biome}_${m[2]}.s3o`, normal: `rocks30_${biome}_normal.dds`, material: 'pbr', upright: false };

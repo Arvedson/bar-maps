@@ -57,14 +57,14 @@ $('info').innerHTML = `
     ${stat('Geo vents', data.features.geos.length)}${stat('Total metal', metalTotal.toFixed(1))}${(data.features.crystals || []).length ? stat('Energy crystals', (data.features.crystals || []).length) : ''}
   </dl>
   <div class="actions">
-    ${dl && dl.download ? `<a class="btn primary" href="${esc(dl.download)}">Download${dl === entry ? '' : ` ${esc(dl.version)}`} .sdz (${esc(dl.downloadSize)})</a>` : ''}
+    ${dl && dl.download ? `<a class="btn primary" href="${esc(dl.download)}">Download${dl === entry ? '' : ` ${esc(dl.version)}`} .${esc(((dl.download.match(/\.(\w+)$/) || [])[1] || 'sdz').toLowerCase())} (${esc(dl.downloadSize)})</a>` : ''}
     ${entry.thread ? `<a class="btn" href="${esc(entry.thread)}" target="_blank" rel="noopener">Review thread on Discord</a>` : ''}
   </div>
   ${unreleased && dl ? `<p class="small">${esc(entry.version)} is not released yet: the download is ${esc(dl.version)}.</p>` : ''}
   ${(entry.changes || []).length ? `<details class="changes" open><summary>What's new in ${esc(entry.version)}</summary>
     <ul>${entry.changes.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
     ${older.length ? '<p class="small">To compare, switch the version at the top: the camera stays where it is.</p>' : ''}</details>` : ''}
-  <p class="small">Author: ${esc(data.author)} · Metal values are per spot with a T1 extractor. Put the .sdz in BAR's data/maps folder to play it.<span id="credits"></span></p>`;
+  <p class="small">Author: ${esc(data.author)} · Metal values are per spot with a T1 extractor. Put the map file in BAR's data/maps folder to play it.<span id="credits"></span></p>`;
 
 // ---------------------------------------------------------------- tabs
 let view = '3d';
